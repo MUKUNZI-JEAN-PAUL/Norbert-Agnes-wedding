@@ -10,16 +10,16 @@ const CONFIG = {
   partner2: "Agnes",
 
   weddingDateISO: "2027-01-30T09:00:00", // drives the countdown
-  weddingDayLine: "Sunday · 30 January 2027 · Kigali",
-  weddingDateDisplay: "Sunday, 30 January 2027",
+  weddingDayLine: "Saturday · 30 January 2027 · Kigali",
+  weddingDateDisplay: "Saturday, 30 January 2027",
   city: "Kigali, Rwanda",
 
   // A short poetic line or two for the very top of the invitation.
   // Wrap any part in *asterisks* to italicize it, like the closing line here.
   introLines: [
-    "Before we knew, God was preparing our hearts,",
-    "Love found us in His perfect time and grace,",
-    "*And in each other, we found the one our souls love.*",
+    "Long before our paths crossed, God had already written our story.",
+    "In His perfect time, He brought our hearts together,",
+    "And what was once a prayer, Became a beautiful forever.",
   ],
 
   greeting:
@@ -81,8 +81,8 @@ const CONFIG = {
   // activation email to rsvpEmail with a "Confirm" link. Someone must
   // click that link once before any replies start arriving normally.
   // It's free and needs no account or sign-up.
-  rsvpEmail: "jeanette@example.com",
-  rsvpCcEmail: "octave@example.com",
+  rsvpEmail: "mukunzijayp@gmail.com",
+  rsvpCcEmail: "",
 
   // ── CONTACTS (VIEW ONLY) ──
   // Only DISPLAYED on the last page ("Get in touch"). NOT used for RSVPs.
@@ -95,8 +95,8 @@ const CONFIG = {
       role: "The bride",
       numbers: [
         { name: "Agnes(Aggy)", number: "250789311982" },
-        { name: "", number: "250780000000" },
-        { name: "", number: "250780000001" }, // <- replace both
+        { name: "", number: "250722036811" },
+        { name: "", number: "250784245910" }, // <- replace both
       ],
     },
     {
@@ -104,8 +104,7 @@ const CONFIG = {
       role: "The groom",
       numbers: [
         { name: "Norbert(Fils)", number: "250785867338" },
-        { name: "", number: "250780000001" }, 
-        { name: "", number: "250780000001" },// <- replace both
+        { name: "", number: "250726083476" }, // <- replace both
       ],
     },
   ],
@@ -558,7 +557,7 @@ function App() {
           <picture>
             <source media="(max-width: 720px)" srcSet="/2.jpg" />
             <img
-              src="/hero.jpg"
+              src="/3.jpg"
               alt=""
               className="entry-image"
               decoding="async"
