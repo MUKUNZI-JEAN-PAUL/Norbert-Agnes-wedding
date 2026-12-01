@@ -10,19 +10,19 @@ const CONFIG = {
   partner2: "Agnes",
 
   weddingDateISO: "2027-01-30T09:00:00", // drives the countdown
-  weddingDayLine: "Saturday · 30 January 2027 · Kigali",
-  weddingDateDisplay: "Saturday, 30 January 2027",
+  weddingDayLine: "Sunday · 30 January 2027 · Kigali",
+  weddingDateDisplay: "Sunday, 30 January 2027",
   city: "Kigali, Rwanda",
 
   // A short poetic line or two for the very top of the invitation.
   // Wrap any part in *asterisks* to italicize it, like the closing line here.
   introLines: [
-    "Long before our paths crossed, God had already written our story.",
-    "In His perfect time, He brought our hearts together, ",
-    "And what was once a prayer, Became a beautiful forever.",
+    "Before we knew, God was preparing our hearts,",
+    "Love found us in His perfect time and grace,",
+    "*And in each other, we found the one our souls love.*",
   ],
-    
- greeting:
+
+  greeting:
     "Dear family and friends, on 30th January we will stand together and speak the words that turn two lives into one. Come and be our witnesses — bring your prayers, your laughter, and your dancing shoes; the rest we'll take care of.",
 
   // Optional short welcome line under the greeting. Leave as "" to hide it.
@@ -81,8 +81,8 @@ const CONFIG = {
   // activation email to rsvpEmail with a "Confirm" link. Someone must
   // click that link once before any replies start arriving normally.
   // It's free and needs no account or sign-up.
-  rsvpEmail: "mukunzijayp@gmail.com",
-  rsvpCcEmail: "",
+  rsvpEmail: "jeanette@example.com",
+  rsvpCcEmail: "octave@example.com",
 
   // ── CONTACTS (VIEW ONLY) ──
   // Only DISPLAYED on the last page ("Get in touch"). NOT used for RSVPs.
@@ -95,8 +95,8 @@ const CONFIG = {
       role: "The bride",
       numbers: [
         { name: "Agnes(Aggy)", number: "250789311982" },
-        { name: "", number: "250722036811" },
-        { name: "", number: "250784245910" }, // <- replace both
+        { name: "", number: "250780000000" },
+        { name: "", number: "250780000001" }, // <- replace both
       ],
     },
     {
@@ -104,7 +104,8 @@ const CONFIG = {
       role: "The groom",
       numbers: [
         { name: "Norbert(Fils)", number: "250785867338" },
-        { name: "", number: "250726083476" }, // <- replace both
+        { name: "", number: "250780000001" }, 
+        { name: "", number: "250780000001" },// <- replace both
       ],
     },
   ],
@@ -183,6 +184,29 @@ function Seal({ size = 64 }) {
       >
         {initials}
       </text>
+    </svg>
+  );
+}
+
+function CoverPin({ size = 92 }) {
+  const initials = `${CONFIG.partner1[0]}${CONFIG.partner2[0]}`;
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="pinGold" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stopColor="#fff3d6" />
+          <stop offset="45%" stopColor="#e3c18f" />
+          <stop offset="100%" stopColor="#a8803f" />
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="url(#pinGold)" />
+      <circle cx="50" cy="50" r="44" stroke="#8a6630" strokeWidth="1.2" opacity="0.6" />
+      <circle cx="50" cy="50" r="35" stroke="#5a3a17" strokeWidth="1" opacity="0.55" />
+      <circle cx="50" cy="50" r="31" stroke="#5a3a17" strokeWidth="0.6" strokeDasharray="1.5 3" opacity="0.5" />
+      <text x="50" y="60" textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontStyle="italic" fontWeight="600" fontSize="30" fill="#3a2316">
+        {initials}
+      </text>
+      <ellipse cx="34" cy="28" rx="9" ry="5" fill="#fff" opacity="0.35" transform="rotate(-30 34 28)" />
     </svg>
   );
 }
@@ -410,6 +434,9 @@ function Reveal({ children, className = "", delay = 0, as: Tag = "div" }) {
 }
 
 function App() {
+  const [entered, setEntered] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicAvailable, setMusicAvailable] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
@@ -426,6 +453,24 @@ function App() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = entered ? "auto" : "hidden";
+  }, [entered]);
+
+  const openInvitation = () => {
+    if (unlocking) return;
+    setUnlocking(true);
+    // start the music inside the tap (browsers only allow it then)
+    if (musicAvailable && audioRef.current) {
+      audioRef.current.play().then(
+        () => setMusicOn(true),
+        () => setMusicOn(false)
+      );
+    }
+    setTimeout(() => setLeaving(true), 1100);
+    setTimeout(() => setEntered(true), 1600);
+  };
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
@@ -507,7 +552,48 @@ function App() {
         onError={() => setMusicAvailable(false)}
       />
 
-{(
+      {/* ENTRY GATE: photo, invitation words and the pin */}
+      {!entered && (
+        <div className={`entry ${unlocking ? "entry--open" : ""} ${leaving ? "entry--leave" : ""}`}>
+          <picture>
+            <source media="(max-width: 720px)" srcSet="/2.jpg" />
+            <img
+              src="/hero.jpg"
+              alt=""
+              className="entry-image"
+              decoding="async"
+              fetchpriority="high"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          </picture>
+          <div className="entry-overlay" />
+
+          <div className="entry-content">
+            <p className="entry-invited">You are invited to the wedding of</p>
+            <h1 className="entry-names">
+              {CONFIG.partner1} <span className="amp">&amp;</span> {CONFIG.partner2}
+            </h1>
+            <p className="entry-date">{CONFIG.weddingDayLine}</p>
+            <button
+              className="entry-seal-button"
+              onClick={openInvitation}
+              aria-label="Tap the pin to open the invitation"
+            >
+              <span className="entry-seal-ring" />
+              <span className="entry-seal-ring entry-seal-ring--delay" />
+              <span className="entry-burst" />
+              <span className="entry-pin">
+                <CoverPin size={84} />
+              </span>
+            </button>
+            <p className="entry-tap-label">{unlocking ? "Welcome" : "Tap the pin to open"}</p>
+          </div>
+        </div>
+      )}
+
+      {entered && (
         <>
           <a className="skip-link" href="#main">
             Skip to content
