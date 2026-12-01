@@ -557,7 +557,7 @@ function App() {
           <picture>
             <source media="(max-width: 720px)" srcSet="/2.jpg" />
             <img
-              src="/3.jpg"
+              src="/6.jpg"
               alt=""
               className="entry-image"
               decoding="async"
