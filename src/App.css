@@ -248,7 +248,7 @@ h3 {
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--ivory);
-  background: linear-gradient(180deg, #fff6e2 20%, #e3c18f 100%);
+  background: linear-gradient(180deg, #ffffff 20%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -763,3 +763,25 @@ h3 {
 }
 .segment-icon svg { display: block; }
 .schedule-segment .segment-time { padding-top: 2px; }
+
+/* ---- phones/tablets: shrink + centre the opened book so BOTH pages are visible ---- */
+@media (max-width: 899px) {
+  .entry { --s: 0.52; --Wc: 90vw; }
+  .entry--open .invite { transform: translateX(calc(var(--Wc) * var(--s) / 2)) scale(var(--s)); }
+  .entry--open .entry-image { transform: scale(1); }
+}
+@media (min-width: 478px) and (max-width: 899px) {
+  .entry { --Wc: 430px; --s: 0.6; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .entry { --s: 0.75; } }
+@media (min-width: 720px) and (max-width: 899px) { .entry { --s: 0.9; } }
+
+/* ---- cover names: plain bright white ---- */
+.entry-names {
+  background: none; animation: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: #fff; color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.6);
+}
+.entry-names .amp { -webkit-text-fill-color: #fff; color: #fff; }
+.entry-invited, .entry-date, .back-quote { color: #fff; }
