@@ -570,7 +570,8 @@ function App() {
           <div className="entry-overlay" />
 
           <div className="entry-content">
-            <p className="entry-invited">You are invited to the wedding of</p>
+            <p className="entry-invited">
+              You are invited to the wedding of</p>
             <h1 className="entry-names">
               {CONFIG.partner1} <span className="amp">&amp;</span> {CONFIG.partner2}
             </h1>
