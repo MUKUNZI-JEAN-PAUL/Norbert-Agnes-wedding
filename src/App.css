@@ -248,7 +248,7 @@ h3 {
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--ivory);
-  background: linear-gradient(180deg, #ffffff 20%, #ffffff 100%);
+  background: linear-gradient(180deg, #ffffff 50%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
