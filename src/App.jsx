@@ -18,10 +18,11 @@ const CONFIG = {
   // Wrap any part in *asterisks* to italicize it, like the closing line here.
   introLines: [
     "Long before our paths crossed, God had already written our story.",
-    "In His perfect time, He brought our hearts together,",
+    "In His perfect time, He brought our hearts together, ",
     "And what was once a prayer, Became a beautiful forever.",
   ],
-  greeting:
+    
+ greeting:
     "Dear family and friends, on 30th January we will stand together and speak the words that turn two lives into one. Come and be our witnesses — bring your prayers, your laughter, and your dancing shoes; the rest we'll take care of.",
 
   // Optional short welcome line under the greeting. Leave as "" to hide it.
@@ -37,16 +38,16 @@ const CONFIG = {
   schedule: [
     {
       time: "9:00 AM",
-      icon: "cow",
       title: "Introduction & dowry",
+      icon: "cow",
       place: "Ledos wedding venue Ruyenzi",
       description: "Celebrating love, tradition and the union of two families.",
       items: [],
     },
     {
       time: "2:00 PM – 4:30 PM",
-      icon: "church",
       title: "Religious wedding",
+      icon: "church",
       place: "Parish saint Stanislas, Ruyenzi",
       description: "Joining our hearts in love and committing our lives before God.",
       items: [],
@@ -54,8 +55,8 @@ const CONFIG = {
    
     {
       time: "From 5:00 PM",
-      icon: "toast",
       title: "Reception",
+      icon: "toast",
       place: "Ledos wedding venue Ruyenzi",
       description: "Celebrating our love with family, Until the joy runs out.",
       items: [], 
@@ -186,40 +187,6 @@ function Seal({ size = 64 }) {
   );
 }
 
-function CoverPin({ size = 92 }) {
-  const initials = `${CONFIG.partner1[0]}${CONFIG.partner2[0]}`;
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="pinGold" cx="38%" cy="32%" r="75%">
-          <stop offset="0%" stopColor="#fff3d6" />
-          <stop offset="45%" stopColor="#e3c18f" />
-          <stop offset="100%" stopColor="#a8803f" />
-        </radialGradient>
-      </defs>
-      {/* scalloped wax-style edge */}
-      <circle cx="50" cy="50" r="44" fill="url(#pinGold)" />
-      <circle cx="50" cy="50" r="44" stroke="#8a6630" strokeWidth="1.2" opacity="0.6" />
-      <circle cx="50" cy="50" r="35" stroke="#5a3a17" strokeWidth="1" opacity="0.55" />
-      <circle cx="50" cy="50" r="31" stroke="#5a3a17" strokeWidth="0.6" strokeDasharray="1.5 3" opacity="0.5" />
-      <text
-        x="50"
-        y="60"
-        textAnchor="middle"
-        fontFamily="'Cormorant Garamond', serif"
-        fontStyle="italic"
-        fontWeight="600"
-        fontSize="30"
-        fill="#3a2316"
-      >
-        {initials}
-      </text>
-      {/* pin shine */}
-      <ellipse cx="34" cy="28" rx="9" ry="5" fill="#fff" opacity="0.35" transform="rotate(-30 34 28)" />
-    </svg>
-  );
-}
-
 const iconProps = {
   viewBox: "0 0 64 64",
   fill: "none",
@@ -261,21 +228,21 @@ function BloomIcon({ size = 34 }) {
   );
 }
 
-
 function CowIcon({ size = 34 }) {
-  // front-facing long-horned (Inyambo-style) cow head
   return (
     <svg width={size} height={size} {...iconProps}>
-      <path d="M24 19 C14 19 8 14 9 5" />
-      <path d="M40 19 C50 19 56 14 55 5" />
-      <path d="M23 25 L9 26 C8 31 14 33 23 31" />
-      <path d="M41 25 L55 26 C56 31 50 33 41 31" />
-      <path d="M24 17 Q32 13 40 17 Q42 30 38 40 L37 52 Q32 57 27 52 L26 40 Q22 30 24 17 Z" />
-      <circle cx="27.5" cy="27" r="1.2" fill="currentColor" />
-      <circle cx="36.5" cy="27" r="1.2" fill="currentColor" />
-      <ellipse cx="32" cy="47" rx="6" ry="4.5" />
-      <circle cx="30" cy="47" r="0.9" fill="currentColor" />
-      <circle cx="34" cy="47" r="0.9" fill="currentColor" />
+      <path d="M21 17 C13 15 10 9 12 4" />
+      <path d="M43 17 C51 15 54 9 52 4" />
+      <ellipse cx="11" cy="25" rx="7.5" ry="4" transform="rotate(-18 11 25)" />
+      <ellipse cx="53" cy="25" rx="7.5" ry="4" transform="rotate(18 53 25)" />
+      <path d="M21 16 C26 14 38 14 43 16 C47 24 46 34 43 43 L21 43 C18 34 17 24 21 16 Z" />
+      <path d="M27 14 C29 20 35 20 37 14" />
+      <ellipse cx="32" cy="48" rx="12.5" ry="8.5" />
+      <circle cx="27.5" cy="48" r="1.3" fill="currentColor" />
+      <circle cx="36.5" cy="48" r="1.3" fill="currentColor" />
+      <circle cx="25" cy="30" r="1.6" fill="currentColor" />
+      <circle cx="39" cy="30" r="1.6" fill="currentColor" />
+      <path d="M38 22 C42 21 44 25 41 27 C38 28 36 24 38 22 Z" />
     </svg>
   );
 }
@@ -283,68 +250,42 @@ function CowIcon({ size = 34 }) {
 function ChurchIcon({ size = 34 }) {
   return (
     <svg width={size} height={size} {...iconProps}>
-      <path d="M32 3 V13 M28 7 H36" />
-      <path d="M12 34 L32 17 L52 34" />
-      <path d="M16 30 V57 H48 V30" />
-      <path d="M27 57 V46 a5 5 0 0 1 10 0 V57" />
-      <circle cx="32" cy="36" r="3" />
+      <path d="M32 3 V14 M27.5 7.5 H36.5" />
+      <path d="M19 27 L32 14 L45 27" />
+      <path d="M21 27 V57 H43 V27" />
+      <path d="M13 57 H51" />
+      <path d="M28 57 V47 a4 4 0 0 1 8 0 V57" />
+      <circle cx="32" cy="35" r="3.2" />
+      <path d="M21 40 H12 V57 M43 40 H52 V57" />
+      <path d="M12 40 L16.5 35.5 L21 40" />
+      <path d="M43 40 L47.5 35.5 L52 40" />
     </svg>
   );
 }
 
 function ToastIcon({ size = 34 }) {
-  // two champagne flutes clinking
-  const flute = "M-5 -16 H5 L4 2 C3.5 6 -3.5 6 -4 2 Z M0 6 V17 M-5 18 H5";
+  const flute = "M-5 0 H5 L4 20 C4 25 -4 25 -4 20 Z M0 24 V41 M-6 41 H6";
   return (
     <svg width={size} height={size} {...iconProps}>
-      <path d={flute} transform="translate(22 30) rotate(-16)" />
-      <path d={flute} transform="translate(42 30) rotate(16)" />
-      <path d="M32 4 V10 M25 7 L27 11 M39 7 L37 11" />
+      <path d={flute} transform="translate(23 17) rotate(16)" />
+      <path d={flute} transform="translate(41 17) rotate(-16)" />
+      <path d="M32 4 V10 M29 7 H35" />
+      <path d="M17 8 L18.5 11 L21.5 12.5 L18.5 14 L17 17 L15.5 14 L12.5 12.5 L15.5 11 Z" strokeWidth="1.4" />
+      <path d="M47 6 L48 8 L50 9 L48 10 L47 12 L46 10 L44 9 L46 8 Z" strokeWidth="1.4" />
     </svg>
   );
 }
 
 const SCHEDULE_ICONS = { cow: CowIcon, church: ChurchIcon, toast: ToastIcon };
-
-function LeafSpray({ className = "" }) {
-  const pts = [
-    [13.3, 94.9],
-    [11.5, 73.8],
-    [12.9, 50.9],
-    [17.8, 26.8],
-  ];
-  const leaf = "M0 0 C-5 -6 -5 -15 0 -24 C5 -15 5 -6 0 0Z";
+function ScheduleIcon({ name }) {
+  const Icon = SCHEDULE_ICONS[name];
+  if (!Icon) return null;
   return (
-    <svg className={className} viewBox="-12 0 56 124" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 118 C8 90 8 50 24 8" />
-      <g fill="currentColor" fillOpacity="0.22">
-        {pts.map(([x, y], i) => (
-          <g key={i}>
-            <path d={leaf} transform={`translate(${x} ${y}) rotate(-52)`} />
-            <path d={leaf} transform={`translate(${x} ${y}) rotate(52)`} />
-          </g>
-        ))}
-        <path d={leaf} transform="translate(24 8) rotate(18)" />
-      </g>
-    </svg>
+    <span className="segment-icon" aria-hidden="true">
+      <Icon size={32} />
+    </span>
   );
 }
-
-const DRIFT = [
-  { l: "12%", d: "0s", s: 11 },
-  { l: "28%", d: "2.4s", s: 9 },
-  { l: "46%", d: "4.6s", s: 12 },
-  { l: "64%", d: "1.2s", s: 9 },
-  { l: "80%", d: "3.4s", s: 11 },
-  { l: "90%", d: "5.6s", s: 8 },
-];
-const FLY = Array.from({ length: 16 }, (_, i) => ({
-  dx: ((i % 8) - 3.5) * 46 + (i % 2 ? 12 : -12),
-  dy: -(170 + ((i * 41) % 230)),
-  r: ((i * 47) % 80) - 40,
-  s: 14 + ((i * 5) % 14),
-  d: (i % 6) * 0.06,
-}));
 
 function DiscIcon({ on, size = 34 }) {
   return (
@@ -469,7 +410,6 @@ function Reveal({ children, className = "", delay = 0, as: Tag = "div" }) {
 }
 
 function App() {
-  const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicAvailable, setMusicAvailable] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
@@ -486,28 +426,6 @@ function App() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = entered ? "auto" : "hidden";
-  }, [entered]);
-
-  const [unlocking, setUnlocking] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-
-  const openInvitation = () => {
-    if (unlocking) return;
-    setUnlocking(true);
-    // start music right away (must happen inside the tap), then let the
-    // cover opening animation play before revealing the invitation
-    if (musicAvailable && audioRef.current) {
-      audioRef.current.play().then(
-        () => setMusicOn(true),
-        () => setMusicOn(false)
-      );
-    }
-    setTimeout(() => setLeaving(true), 2300);
-    setTimeout(() => setEntered(true), 2800);
-  };
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
@@ -589,101 +507,7 @@ function App() {
         onError={() => setMusicAvailable(false)}
       />
 
-      {/* ENTRY GATE: one invitation cover that opens like a card */}
-      {!entered && (
-        <div className={`entry ${unlocking ? "entry--open" : ""} ${leaving ? "entry--leave" : ""}`}>
-          <img
-            src="/2.jpg"
-            alt=""
-            className="entry-image"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-          />
-          <div className="entry-overlay" />
-
-          <div className="invite">
-            {/* inside right page, revealed when the cover opens */}
-            <div className="invite-inside">
-              <RingsIcon size={46} />
-              <p className="inside-small">With joy in our hearts</p>
-              <p className="inside-names">
-                {CONFIG.partner1} <span className="amp">&amp;</span> {CONFIG.partner2}
-              </p>
-              <div className="front-divider front-divider--dark" aria-hidden="true"><span /><HeartIcon size={14} /><span /></div>
-              <p className="inside-line">invite you to celebrate their wedding</p>
-              <p className="inside-date">{CONFIG.weddingDayLine}</p>
-            </div>
-
-            {/* hearts that float up when the pin is pressed */}
-            <div className="fly-wrap" aria-hidden="true">
-              {FLY.map((f, i) => (
-                <span key={i} className="fly" style={{ "--dx": `${f.dx}px`, "--dy": `${f.dy}px`, "--r": `${f.r}deg`, fontSize: f.s, animationDelay: `${f.d}s` }}>♥</span>
-              ))}
-            </div>
-
-            {/* the cover itself: hinged on the left edge */}
-            <div className="invite-cover">
-              <span className="cover-bookmark" aria-hidden="true" />
-              <div className="cover-face cover-face--front">
-                <span className="cover-corner cover-corner--tl" />
-                <span className="cover-corner cover-corner--tr" />
-                <span className="cover-corner cover-corner--bl" />
-                <span className="cover-corner cover-corner--br" />
-                {DRIFT.map((h, i) => (
-                  <span key={i} className="drift" aria-hidden="true" style={{ left: h.l, animationDelay: h.d, fontSize: h.s }}>♥</span>
-                ))}
-                <div className="front-arch">
-                  <LeafSpray className="spray spray--l" />
-                  <LeafSpray className="spray spray--r" />
-                  <figure className="front-photo">
-                    <img src="/hero.jpg" alt="" width="720" height="1080" decoding="async" fetchpriority="high"
-                      onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                  </figure>
-                </div>
-                <p className="entry-invited">You are invited to the wedding of</p>
-                <p className="entry-names">
-                  {CONFIG.partner1} <span className="amp">&amp;</span> {CONFIG.partner2}
-                </p>
-                <div className="front-divider" aria-hidden="true"><span /><HeartIcon size={14} /><span /></div>
-                <p className="entry-date">{CONFIG.weddingDayLine}</p>
-                <button
-                  className="entry-seal-button"
-                  onClick={openInvitation}
-                  aria-label="Tap the pin to open the invitation"
-                >
-                  <span className="entry-seal-ring" />
-                  <span className="entry-seal-ring entry-seal-ring--delay" />
-                  <span className="entry-burst" />
-                  <span className="entry-pin">
-                    <CoverPin size={74} />
-                  </span>
-                </button>
-                <p className="entry-tap-label">Tap the pin to open</p>
-              </div>
-              <div className="cover-face cover-face--back">
-                <span className="cover-corner cover-corner--tl" />
-                <span className="cover-corner cover-corner--tr" />
-                <span className="cover-corner cover-corner--bl" />
-                <span className="cover-corner cover-corner--br" />
-                <div className="front-arch back-arch">
-                  <LeafSpray className="spray spray--l" />
-                  <LeafSpray className="spray spray--r" />
-                  <figure className="front-photo">
-                    <img src="/3.jpg" alt="" width="720" height="1080" decoding="async"
-                      onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                  </figure>
-                </div>
-                <p className="back-quote">Two hearts, one love</p>
-                <div className="front-divider" aria-hidden="true"><span /><HeartIcon size={14} /><span /></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {entered && (
+{(
         <>
           <a className="skip-link" href="#main">
             Skip to content
@@ -857,14 +681,7 @@ function App() {
                     key={seg.title}
                     delay={i * 120}
                   >
-                    {SCHEDULE_ICONS[seg.icon] && (
-                      <span className="segment-icon" aria-hidden="true">
-                        {(() => {
-                          const Icon = SCHEDULE_ICONS[seg.icon];
-                          return <Icon size={28} />;
-                        })()}
-                      </span>
-                    )}
+                    <ScheduleIcon name={seg.icon} />
                     <p className="segment-time">{seg.time}</p>
                     <h3>{seg.title}</h3>
                     {seg.place && <p className="segment-place">{seg.place}</p>}
