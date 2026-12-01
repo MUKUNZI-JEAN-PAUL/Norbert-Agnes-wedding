@@ -17,14 +17,9 @@ const CONFIG = {
   // A short poetic line or two for the very top of the invitation.
   // Wrap any part in *asterisks* to italicize it, like the closing line here.
   introLines: [
-    "Long before our paths crossed, God had already written our story.",
-    "In His perfect time, He brought our hearts together, ",
-    "And what was once a prayer, Became a beautiful forever.",
-      
-
-
- 
-
+    "Before we knew, God was preparing our hearts,",
+    "Love found us in His perfect time and grace,",
+    "*And in each other, we found the one our souls love.*",
   ],
 
   greeting:
