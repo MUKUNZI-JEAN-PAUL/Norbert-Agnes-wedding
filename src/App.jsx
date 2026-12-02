@@ -120,8 +120,8 @@ const CONFIG = {
 const GALLERY = [
   { src: "/1.jpeg", alt: "Add a photo of the two of you" },
   { src: "/2.jpg", alt: "Add a favorite candid" },
-  { src: "/3.jpg", alt: "Add an engagement photo" },
-  { src: "/4.jpeg", alt: "Add a photo with family" },
+  { src: "/3.jpeg", alt: "Add an engagement photo" },
+  { src: "/4.jpg", alt: "Add a photo with family" },
 ];
 
 // Cleans any way of typing a Rwanda number into WhatsApp/tel format:
