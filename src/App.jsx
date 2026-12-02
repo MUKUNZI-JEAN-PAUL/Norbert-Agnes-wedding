@@ -33,7 +33,7 @@ const CONFIG = {
   storyTitle: "How it began",
   story:
        "It started on an evening like any other, during choir rehearsal. Voices filled the room, the music rose, and somewhere between the first scale and the final song, we found each other. What began as easy conversation after practice soon grew into a friendship, and then into something deeper. Through the years, we have shown up for one another in every season. in new cities, on long drives, and in the small, everyday moments that slowly became home. Along the way, we learned that the harmony we first found in song is the same one we share in life. Now, surrounded by the people who have shaped us, we are ready to begin our next chapter and promise each other forever.",
-  storyPhoto: "/story-photo.jpg",
+  storyPhoto: "/story-photo.jpeg",
 
   schedule: [
     {
