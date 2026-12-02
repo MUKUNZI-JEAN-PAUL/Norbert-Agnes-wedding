@@ -118,7 +118,7 @@ const CONFIG = {
 
 /** Photo placeholders — drop real files into /public and update these paths. */
 const GALLERY = [
-  { src: "/1.jpg", alt: "Add a photo of the two of you" },
+  { src: "/1.jpeg", alt: "Add a photo of the two of you" },
   { src: "/2.jpg", alt: "Add a favorite candid" },
   { src: "/3.jpg", alt: "Add an engagement photo" },
   { src: "/4.jpg", alt: "Add a photo with family" },
