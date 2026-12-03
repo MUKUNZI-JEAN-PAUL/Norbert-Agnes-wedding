@@ -84,6 +84,13 @@ const CONFIG = {
   rsvpEmail: "niyigenanorbert@gmail.com",
   rsvpCcEmail: "",
 
+  // TOTAL SUMMARY (recommended). Paste the Web app URL of the Google Apps
+  // Script from /apps-script/Code.gs here (steps are in README.md). Every
+  // RSVP is then saved in a Google Sheet and emailed to you from YOUR Gmail
+  // with the running totals on top: how many replied, how many guests will
+  // attend and how many will not. Leave "" to use the basic FormSubmit email.
+  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbwM7YoNP2Xy0kTgj9Bv3fRy8DzlPuHkeEPk7wnHDTskMaJBtoiECN-N65C-_KzdU15Tow/exec",
+
   // ── CONTACTS (VIEW ONLY) ──
   // Only DISPLAYED on the last page ("Get in touch"). NOT used for RSVPs.
   // Each person has a list of numbers. Write a number either as plain text
@@ -486,6 +493,27 @@ function App() {
     setSubmitting(true);
     setSubmitError(false);
     try {
+      if (CONFIG.rsvpScriptUrl) {
+        const r = await fetch(CONFIG.rsvpScriptUrl, {
+          method: "POST",
+          // text/plain keeps this a "simple" request, which Apps Script accepts from any site
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: guestName,
+            attending,
+            guests: attending === "yes" ? guestCount : 0,
+            children: attending === "yes" ? childrenAttending : "",
+            phone,
+            song,
+            message,
+            event: `${CONFIG.weddingDateDisplay} · ${CONFIG.venueName}`,
+          }),
+        });
+        const data = await r.json();
+        if (!data.ok) throw new Error(data.error || "Request failed");
+        setSubmitted(true);
+        return;
+      }
       const res = await fetch(`https://formsubmit.co/ajax/${CONFIG.rsvpEmail}`, {
         method: "POST",
         headers: {
