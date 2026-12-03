@@ -452,6 +452,7 @@ function App() {
   const [guestName, setGuestName] = useState("");
   const [attending, setAttending] = useState("");
   const [guestCount, setGuestCount] = useState("1");
+  const [childCount, setChildCount] = useState("0");
   const [childrenAttending, setChildrenAttending] = useState("");
   const [phone, setPhone] = useState("");
   const [song, setSong] = useState("");
@@ -503,6 +504,7 @@ function App() {
             attending,
             guests: attending === "yes" ? guestCount : 0,
             children: attending === "yes" ? childrenAttending : "",
+            childCount: attending === "yes" ? childCount : 0,
             phone,
             song,
             message,
@@ -530,8 +532,9 @@ function App() {
           "Guest name": guestName,
           Response:
             attending === "yes" ? "✔ Accepts with pleasure" : "✘ Declines with regret",
-          "Number of guests": attending === "yes" ? guestCount : "—",
-          "Children attending": attending === "yes" ? childrenAttending || "None listed" : "—",
+          "Guests (adults)": attending === "yes" ? guestCount : "—",
+          "Number of children": attending === "yes" ? childCount : "—",
+          "Children names & ages": attending === "yes" ? childrenAttending || "None listed" : "—",
           "Phone number": phone || "Not provided",
           "Song request": song || "No request",
           "Message for the couple": message || "No message",
@@ -559,7 +562,7 @@ function App() {
       `*Response:* ${yes ? "✔ Accepts with pleasure" : "✘ Declines with regret"}`,
     ];
     if (yes) lines.push(`*Guests:* ${guestCount}`);
-    if (yes && childrenAttending) lines.push(`*Children:* ${childrenAttending}`);
+    if (yes && Number(childCount) > 0) lines.push(`*Children:* ${childCount}${childrenAttending ? ` (${childrenAttending})` : ""}`);
     if (phone) lines.push(`*Phone:* ${phone}`);
     if (song) lines.push(`*Song request:* ♪ ${song}`);
     if (message) lines.push("", `*Message:*`, message);
@@ -1057,7 +1060,7 @@ function App() {
                 {attending === "yes" && (
                   <>
                     <label className="rsvp-field">
-                      <span>Number of guests attending</span>
+                      <span>Number of guests (adults, including you)</span>
                       <select
                         value={guestCount}
                         onChange={(e) => setGuestCount(e.target.value)}
@@ -1071,13 +1074,29 @@ function App() {
                     </label>
 
                     <label className="rsvp-field">
-                      <span>Children attending (names & ages, optional)</span>
-                      <input
-                        type="text"
-                        value={childrenAttending}
-                        onChange={(e) => setChildrenAttending(e.target.value)}
-                      />
+                      <span>Number of children</span>
+                      <select
+                        value={childCount}
+                        onChange={(e) => setChildCount(e.target.value)}
+                      >
+                        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
                     </label>
+
+                    {Number(childCount) > 0 && (
+                      <label className="rsvp-field">
+                        <span>Children&apos;s names &amp; ages (optional)</span>
+                        <input
+                          type="text"
+                          value={childrenAttending}
+                          onChange={(e) => setChildrenAttending(e.target.value)}
+                        />
+                      </label>
+                    )}
                   </>
                 )}
 
