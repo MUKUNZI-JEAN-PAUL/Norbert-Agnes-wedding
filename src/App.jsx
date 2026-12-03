@@ -82,7 +82,7 @@ const CONFIG = {
   // click that link once before any replies start arriving normally.
   // It's free and needs no account or sign-up.
   rsvpEmail: "niyigenanorbert@gmail.com",
-  rsvpCcEmail: "",
+  rsvpCcEmail: "umuhozaagnes2018@gmail.com",
 
   // TOTAL SUMMARY (recommended). Paste the Web app URL of the Google Apps
   // Script from /apps-script/Code.gs here (steps are in README.md). Every
