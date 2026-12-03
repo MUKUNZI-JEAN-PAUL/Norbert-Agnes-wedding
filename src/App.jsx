@@ -89,7 +89,7 @@ const CONFIG = {
   // RSVP is then saved in a Google Sheet and emailed to you from YOUR Gmail
   // with the running totals on top: how many replied, how many guests will
   // attend and how many will not. Leave "" to use the basic FormSubmit email.
-  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbwM7YoNP2Xy0kTgj9Bv3fRy8DzlPuHkeEPk7wnHDTskMaJBtoiECN-N65C-_KzdU15Tow/exec",
+  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbwqu-ToxuPxnW0sCXKGFmTxRzm4VkNPYUEZlGXDwk1LnV56oguwgp5MprG-xm1CD2XuNw/exec",
 
   // ── CONTACTS (VIEW ONLY) ──
   // Only DISPLAYED on the last page ("Get in touch"). NOT used for RSVPs.
